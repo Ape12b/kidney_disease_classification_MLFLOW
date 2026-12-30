@@ -1,25 +1,15 @@
-# kidney_disease_classification_MLFLOW
-A project for kidney disease classification with MLflow and DVC (Data Version Control) to showcase skills in machine learning, model tracking, and data versioning. 
+# Kidney disease classification — tabular MLflow/DVC study
 
-# Kidney Disease Classification
+A small educational tabular baseline comparing a Random Forest and support vector machine. This is a **separate project** from the kidney CT image classifier. No clinical performance or production deployment is established.
 
-This repository contains all the necessary files and scripts for classifying kidney disease using a machine learning model.
+## Current implementation
 
-```plaintext
-kidney-disease-classification/
-│
-├── data/                   # Directory for data files
-│   └── raw/
-│       └── kidney.csv      # Kidney disease dataset (placeholder name)
-├── models/                 # Directory for storing trained models
-├── notebooks/              # Jupyter notebooks for EDA and prototyping
-├── src/                    # Source code directory
-│   ├── data_processing.py  # Script for data preprocessing
-│   ├── train.py            # Script for model training
-│   └── evaluate.py         # Script for model evaluation
-├── .dvc/                   # DVC configuration files
-├── .gitignore              # Git ignore file
-├── dvc.yaml                # DVC pipeline configuration
-├── requirements.txt        # Python dependencies
-└── README.md               # Project documentation
+- [Raw CSV snapshot](data/raw/) — dataset provenance, license and possible patient/study grouping need confirmation before redistribution or scientific use.
+- [Preprocessing script](src/data_processing.py) — prepares a row-level train/test split.
+- [Training script](src/train.py) — compares two classifiers and logs metrics with MLflow.
+- [Draft pipeline](src/dvc.yaml) — records the intended data-versioning workflow.
+- [Exploratory notebook](notebooks/experiments.ipynb) — early notebook scaffold.
 
+**Historical code limitation:** the original preprocessing fits encodings and missing-value replacements before splitting, references the wrong CSV filename, and has no complete reproducible model-output pipeline. Any resulting scores are not independent-test or diagnostic performance. Do not use for medical decisions.
+
+A proposed reproducibility improvement is staged on [portfolio-audit-2026-12-31](https://github.com/Ape12b/kidney_disease_classification_MLFLOW/tree/portfolio-audit-2026-12-31): training-only preprocessing, explicit model artifacts, local opt-in MLflow logging and data-free tests. It still needs an authorized dataset and group-aware holdout where possible.
