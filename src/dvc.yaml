@@ -1,9 +1,10 @@
 stages:
   preprocess:
+    wdir: ..
     cmd: python src/data_processing.py
     deps:
       - src/data_processing.py
-      - data/raw/kidney.csv
+      - data/raw/kidney_disease.csv
     outs:
       - data/processed/X_train.csv
       - data/processed/X_test.csv
@@ -11,10 +12,18 @@ stages:
       - data/processed/y_test.csv
 
   train:
+    wdir: ..
     cmd: python src/train.py
     deps:
       - src/train.py
+      - src/data_processing.py
       - data/processed/X_train.csv
+      - data/processed/X_test.csv
       - data/processed/y_train.csv
+      - data/processed/y_test.csv
     outs:
       - models/random_forest_model.pkl
+      - models/svm_model.pkl
+    metrics:
+      - models/metrics.json:
+          cache: false
